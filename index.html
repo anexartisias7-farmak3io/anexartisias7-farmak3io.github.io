@@ -142,6 +142,19 @@
 
     /* Company (legal) information */
     .legal { padding: 0; overflow: hidden; }
+    .legal summary {
+      list-style: none; cursor: pointer; user-select: none;
+      display: flex; align-items: center; gap: 14px; padding: 18px 24px;
+    }
+    .legal summary::-webkit-details-marker { display: none; }
+    .legal summary:hover { background: #fcfbfd; }
+    .legal summary:focus-visible { outline: 2px solid var(--purple); outline-offset: -2px; border-radius: var(--radius); }
+    .sum-text { flex: 1; min-width: 0; }
+    .sum-title { display: block; font-weight: 650; font-size: 1.08rem; }
+    .sum-sub { display: block; color: var(--muted); font-size: .92rem; }
+    .chev { width: 22px; height: 22px; flex: none; color: var(--purple); transition: transform .2s; }
+    .legal[open] .chev { transform: rotate(180deg); }
+    .legal[open] summary { border-bottom: 1px solid var(--line); }
     .facts { margin: 0; display: grid; grid-template-columns: minmax(180px, 280px) 1fr; }
     .facts dt, .facts dd { margin: 0; padding: 13px 24px; border-bottom: 1px solid var(--line); }
     .facts dt { color: var(--muted); font-size: .93rem; background: #fcfbfd; }
@@ -301,10 +314,16 @@
          Source: ΓΕΜΗ publicity record, retrieved 02/12/2026. Update here if anything changes. -->
     <section id="company" class="tight">
       <div class="wrap">
-        <h2><span lang="el">Εταιρικά στοιχεία</span><span lang="en">Company information</span></h2>
-        <p class="sub"><span lang="el">Στοιχεία δημοσιότητας σύμφωνα με τον Ν. 4072/2012.</span><span lang="en">Statutory disclosures under Greek Law 4072/2012.</span></p>
-
-        <div class="card legal">
+        <!-- Collapsed by default. Add the word  open  inside <details> to show it expanded. -->
+        <details class="card legal" id="company-details">
+          <summary>
+            <span class="icon"><svg><use href="#i-doc"/></svg></span>
+            <span class="sum-text">
+              <span class="sum-title"><span lang="el">Εταιρικά στοιχεία</span><span lang="en">Company information</span></span>
+              <span class="sum-sub"><span lang="el">Στοιχεία δημοσιότητας σύμφωνα με τον Ν. 4072/2012</span><span lang="en">Statutory disclosures under Greek Law 4072/2012</span></span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
           <dl class="facts">
             <dt><span lang="el">Επωνυμία</span><span lang="en">Company name</span></dt>
             <dd>ΦΑΡΜΑΚ3ΙΟ Ι.Κ.Ε. <span class="note">FARMAK3IO I.K.E.</span></dd>
@@ -366,14 +385,14 @@
             <dt><span lang="el">Δημοσιότητα Γ.Ε.ΜΗ.</span><span lang="en">GEMI public record</span></dt>
             <dd><a href="https://publicity.businessportal.gr/company/180608202000" target="_blank" rel="noopener">publicity.businessportal.gr/company/180608202000</a></dd>
           </dl>
-        </div>
+        </details>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <span>© <span id="year"></span> ΦΑΡΜΑΚ3ΙΟ Ι.Κ.Ε. · <span lang="el">Γ.Ε.ΜΗ.</span><span lang="en">GEMI</span> 180608202000 · <span lang="el">Α.Φ.Μ.</span><span lang="en">VAT</span> 996456876</span>
+      <span>© <span id="year"></span> ΦΑΡΜΑΚ3ΙΟ Ι.Κ.Ε. · <span lang="el">Γ.Ε.ΜΗ.</span><span lang="en">GEMI</span> 180608202000 · <span lang="el">Α.Φ.Μ.</span><span lang="en">VAT</span> 996456876 · <a href="#company"><span lang="el">Εταιρικά στοιχεία</span><span lang="en">Company information</span></a></span>
       <span><span lang="el">Πλατεία Ανεξαρτησίας 7, Ηλιούπολη</span><span lang="en">7 Anexartisias Sq., Ilioupoli</span> · <a href="tel:+302109732568">210 97 32 568</a></span>
     </div>
   </footer>
@@ -401,6 +420,19 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Open the company information when the address ends in #company (or that link is clicked)
+    function openCompanyIfLinked() {
+      if (location.hash === "#company") {
+        const d = document.getElementById("company-details");
+        d.open = true;
+        d.scrollIntoView();
+      }
+    }
+    window.addEventListener("hashchange", openCompanyIfLinked);
+    document.querySelectorAll('a[href="#company"]').forEach(a =>
+      a.addEventListener("click", () => setTimeout(openCompanyIfLinked, 0)));
+    openCompanyIfLinked();
 
     // Language: ?lang=en in the URL → saved choice → browser language → Greek
     function setLang(lang) {

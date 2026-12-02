@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="el" data-lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FARMAK3IO · Φαρμακείο Ηλιούπολη | Pharmacy in Ilioupoli</title>
+  <meta name="description" content="Φαρμακείο FARMAK3IO, Πλατεία Ανεξαρτησίας 7, Ηλιούπολη. Τηλ. 210 97 32 568. Pharmacy in Ilioupoli, Athens.">
+  <meta name="theme-color" content="#7125ab">
+  <link rel="icon" type="image/png" href="logo-mark.png">
+  <link rel="apple-touch-icon" href="logo-mark.png">
+
+  <style>
+    :root {
+      --purple: #7125ab;        /* from the logo */
+      --purple-dark: #4b1777;
+      --purple-soft: #f3ecfa;
+      --green: #35e61c;         /* from the logo – decorative use only (too light for text on white) */
+      --bg: #fbfaf8;
+      --ink: #1f1a26;
+      --muted: #625a6c;
+      --line: #e7e2ec;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 28px rgba(75,23,119,.08);
+    }
+
+    /* ---------- Language switching ----------
+       Every text appears twice: <span lang="el">…</span><span lang="en">…</span>
+       Only the active language is shown. */
+    html[data-lang="el"] body [lang="en"],
+    html[data-lang="en"] body [lang="el"] { display: none !important; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--purple); }
+    a:hover { color: var(--purple-dark); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .wordmark { font-weight: 700; letter-spacing: 1.5px; }
+    .wordmark b { color: var(--purple); font-weight: 700; }
+
+    /* ---------- Header ---------- */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(251,250,248,.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .bar { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); min-width: 0; }
+    .brand img { width: 38px; height: 38px; flex: none; }
+    .brand .wordmark { font-size: 1.12rem; }
+    .bar-right { display: flex; align-items: center; gap: 8px; flex: none; }
+
+    .lang-toggle { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; background: #fff; }
+    .lang-toggle button {
+      border: 0; background: transparent; cursor: pointer;
+      font: inherit; font-size: .85rem; font-weight: 600; color: var(--muted);
+      padding: 7px 11px; line-height: 1;
+    }
+    .lang-toggle button[aria-pressed="true"] { background: var(--purple); color: #fff; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 999px;
+      font-weight: 600; font-size: .98rem; text-decoration: none;
+      border: 1.5px solid var(--purple); transition: background .15s, color .15s, transform .15s;
+    }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .btn-primary { background: var(--purple); color: #fff; }
+    .btn-primary:hover { background: var(--purple-dark); border-color: var(--purple-dark); color: #fff; }
+    .btn-ghost { background: #fff; color: var(--purple); }
+    .btn-ghost:hover { background: var(--purple-soft); }
+    .btn:active { transform: translateY(1px); }
+    .bar .btn { padding: 8px 15px; font-size: .92rem; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: 64px 0 60px;
+      background:
+        radial-gradient(ellipse 55% 75% at 100% 0%, var(--purple-soft) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 55% at 0% 100%, rgba(53,230,28,.10) 0%, transparent 70%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 40px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--purple); font-weight: 600; font-size: .88rem; letter-spacing: 1.2px; text-transform: uppercase; margin: 0 0 12px;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 3px; border-radius: 2px; background: var(--green); }
+    .hero h1 { font-size: clamp(1.9rem, 4.6vw, 3rem); line-height: 1.15; margin: 0 0 16px; font-weight: 700; letter-spacing: -.5px; }
+    .hero p.lead { font-size: 1.12rem; color: var(--muted); max-width: 48ch; margin: 0 0 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-logo {
+      background: #fff; border-radius: 24px; padding: 36px 32px; box-shadow: var(--shadow); border: 1px solid var(--line);
+    }
+    .hero-logo img { display: block; width: 100%; height: auto; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 56px 0; }
+    section.tight { padding-top: 0; }
+    h2 { font-size: 1.6rem; margin: 0 0 8px; letter-spacing: -.3px; }
+    .sub { color: var(--muted); margin: 0 0 28px; }
+
+    .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow);
+    }
+    .card h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 1.08rem; }
+    .icon {
+      width: 38px; height: 38px; border-radius: 10px; flex: none;
+      display: grid; place-items: center; background: var(--purple-soft); color: var(--purple);
+    }
+    .icon svg { width: 20px; height: 20px; }
+    .card p { margin: 0 0 6px; }
+    .card .muted { color: var(--muted); font-size: .94rem; }
+    .card .btn { margin-top: 10px; padding: 9px 16px; font-size: .92rem; }
+
+    /* Map */
+    .map { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: #eceaf0; }
+    .map iframe { display: block; width: 100%; height: 380px; border: 0; }
+
+    /* Notice band */
+    .notice {
+      background: var(--purple); color: #f1e9f9; border-radius: var(--radius);
+      padding: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      position: relative; overflow: hidden;
+    }
+    .notice::after {   /* small green accent from the logo */
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--green);
+    }
+    .notice h3 { margin: 0 0 4px; color: #fff; font-size: 1.15rem; }
+    .notice p { margin: 0; }
+    .notice .btn { background: #fff; color: var(--purple-dark); border-color: #fff; }
+
+    /* Company (legal) information */
+    .legal { padding: 0; overflow: hidden; }
+    .facts { margin: 0; display: grid; grid-template-columns: minmax(180px, 280px) 1fr; }
+    .facts dt, .facts dd { margin: 0; padding: 13px 24px; border-bottom: 1px solid var(--line); }
+    .facts dt { color: var(--muted); font-size: .93rem; background: #fcfbfd; }
+    .facts dd { font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+    .facts dt:last-of-type, .facts dd:last-of-type { border-bottom: 0; }
+    .facts .note { display: block; color: var(--muted); font-weight: 400; font-size: .88rem; }
+    .people { list-style: none; margin: 0; padding: 0; }
+    .people li + li { margin-top: 4px; }
+    .people .role { color: var(--muted); font-weight: 400; font-size: .92rem; }
+    .docs { list-style: none; margin: 0; padding: 0; }
+    .docs li + li { margin-top: 4px; }
+    .placeholder { background: #fff6d6; border-radius: 4px; padding: 0 4px; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: .88rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+    /* Tablet / mobile */
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero-logo { order: -1; max-width: 360px; padding: 22px 20px; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 36px 0 44px; }
+      .actions .btn { flex: 1 1 auto; justify-content: center; }
+      .bar .btn .label { display: none; }   /* header call button becomes icon-only */
+      .bar .btn { padding: 8px 10px; }
+      .brand .wordmark { font-size: 1rem; }
+      section { padding: 44px 0; }
+      .map iframe { height: 300px; }
+      .facts { grid-template-columns: 1fr; }
+      .facts dt { border-bottom: 0; padding-bottom: 2px; background: transparent; }
+      .facts dd { padding-top: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+  <!-- Icons drawn here in code (no external or licensed assets) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8-8-2z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  </svg>
+
+  <!-- =====================================================================
+       HOW TO EDIT TEXT: each piece of text is written twice, e.g.
+         <span lang="el">Διεύθυνση</span><span lang="en">Address</span>
+       Change both. Things in [brackets] (highlighted yellow) are placeholders.
+       ===================================================================== -->
+
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="FARMAK3IO">
+        <img src="logo-mark.png" alt="" width="38" height="38">
+        <span class="wordmark">FARMAK<b>3</b>IO</span>
+      </a>
+      <div class="bar-right">
+        <div class="lang-toggle" role="group" aria-label="Γλώσσα / Language">
+          <button type="button" data-set-lang="el" aria-pressed="true">ΕΛ</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn-primary" href="tel:+302109732568">
+          <svg><use href="#i-phone"/></svg>
+          <span class="label"><span lang="el">Κλήση</span><span lang="en">Call</span></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow"><span lang="el">Ηλιούπολη · Πλατεία Ανεξαρτησίας</span><span lang="en">Ilioupoli · Independence Square</span></p>
+          <h1><span lang="el">Το φαρμακείο της γειτονιάς σας</span><span lang="en">Your neighbourhood pharmacy</span></h1>
+          <p class="lead">
+            <span lang="el">Δίπλα σας για τη φροντίδα της υγείας σας, με εξειδικευμένη συμβουλή και προσωπική εξυπηρέτηση.</span>
+            <span lang="en">Caring for your health with expert advice and friendly, personal service.</span>
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="tel:+302109732568"><svg><use href="#i-phone"/></svg>210 97 32 568</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=FARMAK3IO%2C%20%CE%A0%CE%BB%CE%B1%CF%84%CE%B5%CE%AF%CE%B1%20%CE%91%CE%BD%CE%B5%CE%BE%CE%B1%CF%81%CF%84%CE%B7%CF%83%CE%AF%CE%B1%CF%82%207%2C%20%CE%97%CE%BB%CE%B9%CE%BF%CF%8D%CF%80%CE%BF%CE%BB%CE%B7%2016345" target="_blank" rel="noopener">
+              <svg><use href="#i-route"/></svg><span lang="el">Οδηγίες</span><span lang="en">Directions</span>
+            </a>
+          </div>
+        </div>
+        <div class="hero-logo">
+          <img src="image.png" alt="FARMAK3IO" width="1318" height="720">
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= KEY INFO ================= -->
+    <section id="info">
+      <div class="wrap">
+        <h2><span lang="el">Επισκεφθείτε μας</span><span lang="en">Visit us</span></h2>
+        <p class="sub"><span lang="el">Όλα όσα χρειάζεται να γνωρίζετε για να μας βρείτε.</span><span lang="en">Everything you need to find us.</span></p>
+        <div class="grid">
+
+          <div class="card">
+            <h3><span class="icon"><svg><use href="#i-pin"/></svg></span><span lang="el">Διεύθυνση</span><span lang="en">Address</span></h3>
+            <p><span lang="el">Πλατεία Ανεξαρτησίας 7</span><span lang="en">7 Anexartisias Square</span></p>
+            <p><span lang="el">163 45 Ηλιούπολη, Αττική</span><span lang="en">Ilioupoli 163 45, Athens</span></p>
+          </div>
+
+          <div class="card">
+            <h3><span class="icon"><svg><use href="#i-phone"/></svg></span><span lang="el">Επικοινωνία</span><span lang="en">Contact</span></h3>
+            <p><span lang="el">Τηλ.:</span><span lang="en">Phone:</span> <a href="tel:+302109732568">210 97 32 568</a></p>
+            <!-- EDIT: pharmacy email (both in href and text) -->
+            <p>Email: <a href="mailto:[email]"><span class="placeholder">[email]</span></a></p>
+          </div>
+
+          <div class="card">
+            <h3><span class="icon"><svg><use href="#i-clock"/></svg></span><span lang="el">Ωράριο</span><span lang="en">Opening hours</span></h3>
+            <p class="muted"><span lang="el">Το ενημερωμένο ωράριο λειτουργίας μας, καθώς και τις αργίες, θα τα βρείτε στο Google.</span><span lang="en">You can find our up-to-date opening hours, including holidays, on Google.</span></p>
+            <!-- Google Maps listing (Google Maps → your pharmacy → Share → Copy link) -->
+            <a class="btn btn-ghost" href="https://maps.app.goo.gl/5TcaBPUPhJzcTLRd6" target="_blank" rel="noopener">
+              <span lang="el">Δείτε το ωράριο</span><span lang="en">See opening hours</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ON-DUTY NOTICE ================= -->
+    <section class="tight">
+      <div class="wrap">
+        <div class="notice">
+          <div>
+            <h3><span lang="el">Εφημερίες φαρμακείων</span><span lang="en">Pharmacies on duty</span></h3>
+            <p><span lang="el">Δείτε ποια φαρμακεία εφημερεύουν σήμερα στην περιοχή σας.</span><span lang="en">See which pharmacies are on duty today in your area.</span></p>
+          </div>
+          <a class="btn" href="https://fsa-efimeries.gr/" target="_blank" rel="noopener"><span lang="el">Εφημερεύοντα</span><span lang="en">On-duty list</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MAP ================= -->
+    <section id="map" class="tight">
+      <div class="wrap">
+        <h2><span lang="el">Πού θα μας βρείτε</span><span lang="en">How to find us</span></h2>
+        <p class="sub"><span lang="el">Στην Πλατεία Ανεξαρτησίας, στην Ηλιούπολη.</span><span lang="en">On Anexartisias (Independence) Square, Ilioupoli.</span></p>
+        <div class="map">
+          <!-- Shows the FARMAK3IO Google listing. Alternative: Google Maps → your pharmacy → Share → "Embed a map" → paste only the src="..." value here -->
+          <iframe src="https://www.google.com/maps?q=FARMAK3IO,+%CE%A0%CE%BB%CE%B1%CF%84%CE%B5%CE%AF%CE%B1+%CE%91%CE%BD%CE%B5%CE%BE%CE%B1%CF%81%CF%84%CE%B7%CF%83%CE%AF%CE%B1%CF%82+7,+%CE%97%CE%BB%CE%B9%CE%BF%CF%8D%CF%80%CE%BF%CE%BB%CE%B7&amp;hl=el&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMPANY INFORMATION (legal disclosure, Ν. 4072/2012) =================
+         Source: ΓΕΜΗ publicity record, retrieved 02/12/2026. Update here if anything changes. -->
+    <section id="company" class="tight">
+      <div class="wrap">
+        <h2><span lang="el">Εταιρικά στοιχεία</span><span lang="en">Company information</span></h2>
+        <p class="sub"><span lang="el">Στοιχεία δημοσιότητας σύμφωνα με τον Ν. 4072/2012.</span><span lang="en">Statutory disclosures under Greek Law 4072/2012.</span></p>
+
+        <div class="card legal">
+          <dl class="facts">
+            <dt><span lang="el">Επωνυμία</span><span lang="en">Company name</span></dt>
+            <dd>ΦΑΡΜΑΚ3ΙΟ Ι.Κ.Ε. <span class="note">FARMAK3IO I.K.E.</span></dd>
+
+            <dt><span lang="el">Νομική μορφή</span><span lang="en">Legal form</span></dt>
+            <dd><span lang="el">Ιδιωτική Κεφαλαιουχική Εταιρεία (Ι.Κ.Ε.)</span><span lang="en">Private Company (I.K.E.)</span></dd>
+
+            <dt><span lang="el">Έδρα</span><span lang="en">Registered office</span></dt>
+            <dd><span lang="el">Πλατεία Ανεξαρτησίας 7, 163 45 Ηλιούπολη</span><span lang="en">7 Anexartisias Square, 163 45 Ilioupoli, Greece</span></dd>
+
+            <dt><span lang="el">Αριθμός Γ.Ε.ΜΗ.</span><span lang="en">GEMI number (General Commercial Registry)</span></dt>
+            <dd>180608202000</dd>
+
+            <dt><span lang="el">Α.Φ.Μ.</span><span lang="en">Tax ID (VAT)</span></dt>
+            <dd>996456876</dd>
+
+            <dt><span lang="el">Δ.Ο.Υ.</span><span lang="en">Tax office</span></dt>
+            <dd><span lang="el">ΚΕ.Φ.Ο.Δ.Ε. Αττικής</span><span lang="en">KEFODE Attikis (Attica Tax Office)</span></dd>
+
+            <dt><span lang="el">Εταιρικό κεφάλαιο</span><span lang="en">Share capital</span></dt>
+            <dd><span lang="el">3.000 € (κεφαλαιακές εισφορές)</span><span lang="en">€3,000 (capital contributions)</span></dd>
+
+            <dt><span lang="el">Εγγυητικές εισφορές</span><span lang="en">Guarantee contributions</span></dt>
+            <dd><span lang="el">Δεν υπάρχουν</span><span lang="en">None</span></dd>
+
+            <dt><span lang="el">Διαχειριστές</span><span lang="en">Managers</span></dt>
+            <dd>
+              <ul class="people">
+                <li><span lang="el">Νάντια Κατσίου</span><span lang="en">Nantia Katsiou</span></li>
+                <li><span lang="el">Χριστίνα Ντισίου</span><span lang="en">Christina Ntisiou</span></li>
+              </ul>
+            </dd>
+
+            <dt><span lang="el">Εταίροι</span><span lang="en">Partners</span></dt>
+            <dd>
+              <ul class="people">
+                <li><span lang="el">Μαρία Στρωτού</span><span lang="en">Maria Strotou</span></li>
+                <li><span lang="el">Νάντια Κατσίου</span><span lang="en">Nantia Katsiou</span> <span class="role"><span lang="el">(και διαχειρίστρια)</span><span lang="en">(also manager)</span></span></li>
+                <li><span lang="el">Χριστίνα Ντισίου</span><span lang="en">Christina Ntisiou</span> <span class="role"><span lang="el">(και διαχειρίστρια)</span><span lang="en">(also manager)</span></span></li>
+              </ul>
+            </dd>
+
+            <dt><span lang="el">Επικοινωνία</span><span lang="en">Contact</span></dt>
+            <dd><a href="tel:+302109732568">210 97 32 568</a> · <a href="mailto:[email]"><span class="placeholder">[email]</span></a></dd>
+
+            <dt><span lang="el">Επιμελητήριο</span><span lang="en">Chamber</span></dt>
+            <dd><span lang="el">Βιοτεχνικό Επιμελητήριο Αθήνας, αρ. μητρώου 201532</span><span lang="en">Athens Chamber of Tradesmen, reg. no. 201532</span></dd>
+
+            <dt><span lang="el">Οικονομικές καταστάσεις</span><span lang="en">Financial statements</span></dt>
+            <dd>
+              <!-- To host the PDFs yourself: upload them next to index.html and change each link's href to the file name -->
+              <ul class="docs">
+                <li><a href="https://publicity.businessportal.gr/company/180608202000" target="_blank" rel="noopener"><span lang="el">Χρήση 2025</span><span lang="en">Financial year 2025</span></a></li>
+                <li><a href="https://publicity.businessportal.gr/company/180608202000" target="_blank" rel="noopener"><span lang="el">Χρήση 2024 (19/12–31/12/2024)</span><span lang="en">Financial year 2024 (19/12–31/12/2024)</span></a></li>
+              </ul>
+              <span class="note"><span lang="el">Δημοσιευμένες στο Γ.Ε.ΜΗ.</span><span lang="en">Published on the General Commercial Registry (GEMI).</span></span>
+            </dd>
+
+            <dt><span lang="el">Δημοσιότητα Γ.Ε.ΜΗ.</span><span lang="en">GEMI public record</span></dt>
+            <dd><a href="https://publicity.businessportal.gr/company/180608202000" target="_blank" rel="noopener">publicity.businessportal.gr/company/180608202000</a></dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> ΦΑΡΜΑΚ3ΙΟ Ι.Κ.Ε. · <span lang="el">Γ.Ε.ΜΗ.</span><span lang="en">GEMI</span> 180608202000 · <span lang="el">Α.Φ.Μ.</span><span lang="en">VAT</span> 996456876</span>
+      <span><span lang="el">Πλατεία Ανεξαρτησίας 7, Ηλιούπολη</span><span lang="en">7 Anexartisias Sq., Ilioupoli</span> · <a href="tel:+302109732568">210 97 32 568</a></span>
+    </div>
+  </footer>
+
+  <!-- Helps Google understand this is a pharmacy -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Pharmacy",
+    "name": "FARMAK3IO",
+    "legalName": "ΦΑΡΜΑΚ3ΙΟ Ι.Κ.Ε.",
+    "vatID": "EL996456876",
+    "telephone": "+302109732568",
+    "logo": "logo-mark.png",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Πλατεία Ανεξαρτησίας 7",
+      "addressLocality": "Ηλιούπολη",
+      "postalCode": "16345",
+      "addressRegion": "Αττική",
+      "addressCountry": "GR"
+    }
+  }
+  </script>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Language: ?lang=en in the URL → saved choice → browser language → Greek
+    function setLang(lang) {
+      document.documentElement.dataset.lang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-set-lang]").forEach(b =>
+        b.setAttribute("aria-pressed", b.dataset.setLang === lang));
+      try { localStorage.setItem("lang", lang); } catch (e) {}
+    }
+    let saved = null;
+    try { saved = localStorage.getItem("lang"); } catch (e) {}
+    const urlLang = new URLSearchParams(location.search).get("lang");
+    setLang(urlLang === "en" || urlLang === "el" ? urlLang
+          : saved || ((navigator.language || "el").toLowerCase().startsWith("el") ? "el" : "en"));
+    document.querySelectorAll("[data-set-lang]").forEach(b =>
+      b.addEventListener("click", () => setLang(b.dataset.setLang)));
+  </script>
+</body>
+</html>
